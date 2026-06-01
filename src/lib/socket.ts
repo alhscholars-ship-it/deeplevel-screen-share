@@ -1,0 +1,21 @@
+import { io, Socket } from 'socket.io-client';
+
+let socket: Socket | null = null;
+
+export function getSocket() {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  if (!socket) {
+    const signalingUrl =
+      process.env.NEXT_PUBLIC_SIGNALING_URL ||
+      'http://localhost:4000';
+
+    socket = io(signalingUrl, {
+      transports: ['websocket'],
+    });
+  }
+
+  return socket;
+}

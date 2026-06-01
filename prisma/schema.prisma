@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Agent {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  status    String
+  createdAt DateTime @default(now())
+
+  agentId   String
+  agent     Agent @relation(fields: [agentId], references: [id])
+}
