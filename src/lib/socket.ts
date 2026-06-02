@@ -10,7 +10,7 @@ export function getSocket() {
   if (!socket) {
     const signalingUrl =
       process.env.NEXT_PUBLIC_SIGNALING_URL ||
-      'http://localhost:4000';
+      `${window.location.protocol}//${window.location.hostname}:4000`;
 
     socket = io(signalingUrl, {
       transports: ['websocket'],
