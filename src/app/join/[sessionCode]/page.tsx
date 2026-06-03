@@ -162,7 +162,9 @@ export default function JoinPage({
       console.error(error);
 
       let message =
-        'Unexpected error';
+        error instanceof Error
+          ? error.message
+          : String(error);
 
       if (
         error instanceof DOMException
